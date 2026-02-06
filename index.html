@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elisam 🤍</title>  <!-- El yazısı fontu -->  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #111, #000);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Dancing Script', cursive;
+      color: white;
+    }
+
+    .letter {
+      background: rgba(0,0,0,0.6);
+      padding: 25px;
+      border-radius: 16px;
+      max-width: 90%;
+      text-align: center;
+      font-size: 22px;
+      z-index: 2;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .love { background: #ff4d6d; color: white; }
+    .hate { background: #444; color: white; }
+
+    .final {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      font-size: 36px;
+      letter-spacing: 2px;
+    }
+
+    .heart {
+      position: absolute;
+      top: -20px;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    .tap {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      z-index: 5;
+      text-align: center;
+      padding: 20px;
+    }
+  </style></head>
+<body>  <!-- Mobil için müzik başlatma ekranı -->  <div class="tap" id="tapScreen">
+    🤍 Başlamak için dokun 🤍
+  </div>  <audio id="music" loop preload="auto">
+    <source src="dark-mercer.m4a" type="audio/mp4">
+  </audio>  <div class="letter" id="letter">
+    Hayatımda kimseye bu kadar bağlanmamıştım,<br><br>
+    seni üzdüğüm her an için özür dilerim.<br><br>
+    Seni çok seviyorum,<br>
+    herşeyimsin Elisam.<div class="buttons" id="buttons">
+  <button class="love" onclick="love()">Seni Seviyorum</button>
+  <button class="hate" onclick="ask()">Sevmiyorum</button>
+</div>
+
+  </div>  <div class="final" id="final">SENİ ÇOK SEVİYORUM</div>  <script>
+    const music = document.getElementById('music');
+    const tapScreen = document.getElementById('tapScreen');
+    const buttons = document.getElementById('buttons');
+    const final = document.getElementById('final');
+
+    tapScreen.addEventListener('click', () => {
+      music.play();
+      tapScreen.style.display = 'none';
+    });
+
+    function ask() {
+      buttons.innerHTML = `<button class="hate" onclick="confirmAsk()">Emin misin aşkım?</button>`;
+    }
+
+    function confirmAsk() {
+      buttons.innerHTML = `<button class="love" onclick="love()">Seni Seviyorum</button>`;
+    }
+
+    function love() {
+      document.body.style.background = 'black';
+      document.getElementById('letter').style.display = 'none';
+      setTimeout(() => {
+        final.style.display = 'flex';
+      }, 2000);
+    }
+
+    // Uçan kalpler
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '🤍';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 4 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 300);
+  </script></body>
+</html>
